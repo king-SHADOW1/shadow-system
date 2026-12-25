@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHADOW SYSTEM</title>
+<meta name="theme-color" content="#0a0a12">
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;background:#0a0a12;color:#eee;padding-bottom:80px}
+header{text-align:center;padding:28px 16px 10px}
+h1{margin:0;font-size:30px;letter-spacing:2px;background:linear-gradient(90deg,#a855f7,#ec4899);-webkit-background-clip:text;color:transparent}
+.sub{color:#999;margin-top:6px}
+#announce{background:#1c1030;border:1px solid #7c3aed;margin:14px;padding:12px;border-radius:14px;text-align:center}
+section{display:none;padding:14px;max-width:640px;margin:auto}
+section.active{display:block}
+.card{background:#14141f;border:1px solid #26263a;border-radius:16px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 10px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#0d0d16;color:#eee;font-size:16px}
+button{width:100%;padding:13px;margin:8px 0;border:0;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+button.ghost{background:#22223a}
+button:disabled{opacity:.4}
+nav{position:fixed;bottom:0;left:0;right:0;background:#10101c;border-top:1px solid #26263a;display:flex;z-index:9}
+nav button{flex:1;background:none;border-radius:0;margin:0;padding:12px 2px;font-size:13px;color:#aaa}
+nav button.on{color:#c084fc}
+.out{background:#0d0d16;border:1px dashed #444;border-radius:10px;padding:12px;word-break:break-all;white-space:pre-wrap}
+small{color:#888}
+.row{display:flex;gap:8px}.row>*{flex:1}
+</style>
+</head>
+<body>
+<header>
+<h1>SHADOW SYSTEM</h1>
+<div class="sub">by Kira 🖤</div>
+</header>
+<div id="announce">جاري التحميل...</div>
+
+<section id="home" class="active">
+<div class="card"><h3>🤖 حالة البوت</h3>
+<p>احدث نسخة: <b id="ver">...</b></p>
+<p>التحميل: <b id="dlState">...</b></p>
+<button onclick="go('create')">انشئ نسخة بوتك ⚡</button></div>
+<div class="card"><h3>🎲 فاجئني</h3><button class="ghost" onclick="surprise()">وديني لاداة عشوائية</button></div>
+</section>
+
+<section id="tools">
+<div class="card"><h3>✨ مزخرف نصوص</h3>
+<input id="decIn" placeholder="اكتب اسمك او كلامك">
+<button onclick="decorate()">زخرف</button><div class="out" id="decOut"></div></div>
+
+<div class="card"><h3>🟢 صانع رابط واتساب</h3>
+<input id="waNum" placeholder="الرقم بكود الدولة 2010...">
+<input id="waMsg" placeholder="الرسالة الجاهزة">
+<button onclick="waLink()">اعمل الرابط</button><div class="out" id="waOut"></div></div>
+
+<div class="card"><h3>🔳 صانع QR</h3>
+<input id="qrIn" placeholder="رابط او كلام">
+<button onclick="makeQr()">اعمل QR</button>
+<div style="text-align:center"><img id="qrImg" style="max-width:220px;border-radius:12px"></div></div>
+
+<div class="card"><h3>🔐 مولد باسورد</h3>
+<button onclick="genPass()">ولد باسورد قوي</button><div class="out" id="passOut"></div></div>
+
+<div class="card"><h3>🔢 عداد كلمات</h3>
+<textarea id="wcIn" rows="3" placeholder="حط الكلام هنا" oninput="countWords()"></textarea>
+<div class="out" id="wcOut">0 كلمة | 0 حرف</div></div>
+
+<div class="card"><h3>🎂 حاسبة عمر</h3>
+<input type="date" id="birth">
+<button onclick="age()">احسب</button><div class="out" id="ageOut"></div></div>
+
+<div class="card"><h3>🎡 اختيار عشوائي</h3>
+<textarea id="randIn" rows="3" placeholder="كل اختيار في سطر"></textarea>
+<button onclick="pick()">اختار واحد</button><div class="out" id="randOut"></div></div>
+</section>
+
+<section id="create">
+<div class="card"><h3>🤖 انشئ نسخة بوت خاصة بيك</h3>
+<input id="botName" placeholder="اسم البوت">
+<input id="ownerName" placeholder="اسمك">
+<input id="ownerNum" placeholder="رقمك بكود الدولة 2010...">
+<input id="pairNum" placeholder="رقم البوت بكود الدولة">
+<div class="row">
+<select id="prefix"><option>.</option><option>!</option><option>#</option><option>/</option></select>
+<input id="footer" placeholder="فوتر البوت (اختياري)">
+</div>
+<button id="createBtn" onclick="createBot()">انشئ وحمل نسختي ⚡</button>
+<div class="out" id="createOut">بياناتك بتتحط جوه النسخة على موبايلك، ومبتتبعتش لحد.</div>
+</div>
+</section>
+
+<section id="help">
+<div class="card"><h3>💻 اكواد تريميكس</h3>
+<p>تثبيت الاساسيات</p><div class="out">pkg update -y && pkg install nodejs git ffmpeg -y</div>
+<button class="ghost" onclick="copyTxt('pkg update -y && pkg install nodejs git ffmpeg -y')">نسخ</button>
+<p>تشغيل البوت بعد فك الضغط</p><div class="out">cd BOT && npm install && npm start</div>
+<button class="ghost" onclick="copyTxt('cd BOT && npm install && npm start')">نسخ</button></div>
+<div class="card"><h3>🛠️ حل المشاكل</h3>
+<p><b>البوت مش بيرد؟</b> اتاكد ان النت شغال وانك رابط الرقم صح، واقفل تريميكس وافتحه وشغل تاني.</p>
+<p><b>كود الربط مش بييجي؟</b> اتاكد ان رقم البوت مكتوب بكود الدولة من غير + ومن غير صفر في الاول.</p></div>
+<div class="card"><h3>💡 اقترح ميزة</h3>
+<textarea id="sugIn" rows="3" placeholder="نفسك في ايه يضاف؟"></textarea>
+<button onclick="sendSug()">ابعت الاقتراح</button></div>
+</section>
+
+<section id="admin">
+<div class="card" id="loginCard"><h3>👑 دخول المالك</h3>
+<input id="admEmail" placeholder="الايميل">
+<input id="admPass" type="password" placeholder="الباسورد">
+<button onclick="login()">دخول</button><div class="out" id="loginOut"></div></div>
+
+<div class="card" id="panel" style="display:none"><h3>👑 لوحة التحكم</h3>
+<button id="toggleBtn" onclick="toggleDl()">...</button>
+<label><small>رقم النسخة</small></label><input id="setVer">
+<label><small>لينك ملف البوت</small></label><input id="setUrl">
+<label><small>اعلان الموقع</small></label><input id="setAnn">
+<label><small>رسالة قفل التحميل</small></label><input id="setClosed">
+<button onclick="saveSettings()">حفظ الاعدادات</button>
+<hr>
+<input id="blockNum" placeholder="رقم للحظر او VIP">
+<div class="row">
+<button class="ghost" onclick="setList('blocklist',true)">حظر 🚫</button>
+<button class="ghost" onclick="setList('blocklist',false)">فك حظر</button>
+</div>
+<div class="row">
+<button class="ghost" onclick="setList('vip',true)">VIP ⭐</button>
+<button class="ghost" onclick="setList('vip',false)">شيل VIP</button>
+</div>
+<div class="out" id="admOut"></div>
+<button class="ghost" onclick="firebase.auth().signOut()">خروج</button></div>
+</section>
+
+<nav>
+<button class="on" onclick="go('home',this)">🏠<br>الرئيسية</button>
+<button onclick="go('tools',this)">⚡<br>الادوات</button>
+<button onclick="go('create',this)">🤖<br>انشئ بوتك</button>
+<button onclick="go('help',this)">🛠️<br>المساعدة</button>
+<button onclick="go('admin',this)">👑<br>المالك</button>
+</nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+firebase.initializeApp({
+apiKey:"AIzaSyCSFzja4PkPqly9NFUegQSO2vnsK8q7hYE",
+authDomain:"shadow-system-5e584.firebaseapp.com",
+projectId:"shadow-system-5e584",
+storageBucket:"shadow-system-5e584.firebasestorage.app",
+messagingSenderId:"541762096524",
+appId:"1:541762096524:web:62355494f41753af4b9aa9"
+});
+const db=firebase.firestore();
+let S={};
+db.doc('settings/public').onSnapshot(d=>{
+S=d.data()||{};
+document.getElementById('announce').textContent=S.announcement||'اهلا بيك في SHADOW SYSTEM';
+document.getElementById('ver').textContent=S.botVersion||'-';
+document.getElementById('dlState').textContent=S.downloadEnabled?'مفتوح 🟢':'مقفول 🔴';
+document.getElementById('toggleBtn').textContent=S.downloadEnabled?'اقفل التحميل عن الكل 🔴':'افتح التحميل 🟢';
+setVer.value=S.botVersion||'';setUrl.value=S.botZipUrl||'';
+setAnn.value=S.announcement||'';setClosed.value=S.closedMessage||'';
+});
+function go(id,btn){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+window.scrollTo(0,0);
+}
+function surprise(){go('tools');}
+function copyTxt(t){navigator.clipboard.writeText(t);alert('اتنسخ ✅');}
+function decorate(){
+const t=decIn.value.trim();if(!t)return;
+const bold=t.replace(/[A-Za-z0-9]/g,c=>{
+const code=c.charCodeAt(0);
+if(c>='A'&&c<='Z')return String.fromCodePoint(0x1D5D4+code-65);
+if(c>='a'&&c<='z')return String.fromCodePoint(0x1D5EE+code-97);
+return String.fromCodePoint(0x1D7EC+code-48);});
+decOut.textContent='🖤 '+bold+' 🖤\n✦ '+t+' ✦\n『 '+t+' 』\n⚡ '+t+' ⚡';
+}
+function waLink(){
+const n=waNum.value.replace(/\D/g,'');
+waOut.textContent='https://wa.me/'+n+'?text='+encodeURIComponent(waMsg.value);
+}
+function makeQr(){qrImg.src='https://api.qrserver.com/v1/create-qr-code/?size=440x440&data='+encodeURIComponent(qrIn.value);}
+function genPass(){
+const ch='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';
+let p='';for(let i=0;i<16;i++)p+=ch[Math.floor(Math.random()*ch.length)];
+passOut.textContent=p;
+}
+function countWords(){
+const t=wcIn.value.trim();
+wcOut.textContent=(t?t.split(/\s+/).length:0)+' كلمة | '+wcIn.value.length+' حرف';
+}
+function age(){
+if(!birth.value)return;
+const b=new Date(birth.value),n=new Date();
+let a=n.getFullYear()-b.getFullYear();
+if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;
+ageOut.textContent='عمرك '+a+' سنة 🎂';
+}
+function pick(){
+const arr=randIn.value.split('\n').filter(x=>x.trim());
+if(arr.length)randOut.textContent='🎉 '+arr[Math.floor(Math.random()*arr.length)];
+}
+async function exists(col,num){
+try{const d=await db.collection(col).doc(num).get();return d.exists;}catch(e){return false;}
+}
+async function createBot(){
+const out=createOut,btn=createBtn;
+const owner=ownerNum.value.replace(/\D/g,'');
+const pair=pairNum.value.replace(/\D/g,'');
+if(!botName.value.trim()||!ownerName.value.trim()||owner.length<10||pair.length<10){
+out.textContent='كمل البيانات والارقام بكود الدولة ⚠️';return;}
+btn.disabled=true;out.textContent='بنتاكد من الصلاحية...';
+try{
+if(await exists('blocklist',owner)){out.textContent='🚫 التحميل موقوف عن الرقم ده';return;}
+const vip=await exists('vip',owner);
+if(!S.downloadEnabled&&!vip){out.textContent='🔴 '+(S.closedMessage||'التحميل متوقف مؤقتا');return;}
+out.textContent='بننزل احدث نسخة v'+(S.botVersion||'')+' ...';
+const res=await fetch(S.botZipUrl);
+if(!res.ok)throw new Error('download');
+const zip=await JSZip.loadAsync(await res.blob());
+let root='';
+zip.forEach(p=>{if(p.endsWith('config.js')&&!root)root=p.replace('config.js','');});
+const code='SHADOW'+Math.random().toString(36).slice(2,6).toUpperCase();
+const env=[
+'BOT_NAME='+botName.value.trim(),
+'OWNER_NAME='+ownerName.value.trim(),
+'OWNER_NUMBER='+owner,
+'PAIR_NUMBER='+pair,
+'BOT_PREFIX='+prefix.value,
+'BOT_FOOTER='+(footer.value.trim()||botName.value.trim()),
+'PAIRING_CODE='+code,
+'INSTALL_ENABLED=true',''].join('\n');
+zip.file(root+'.env',env);
+zip.file(root+'data/vael_games_db.json','{}');
+zip.remove(root+'.env.telegram.example');
+out.textContent='بنجهز نسختك...';
+const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE'});
+const a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download=botName.value.trim().replace(/\s+/g,'-')+'-bot.zip';
+a.click();
+db.collection('downloads').add({owner:owner,bot:botName.value.trim(),version:S.botVersion||'',at:new Date()}).catch(()=>{});
+out.textContent='✅ نسختك جاهزة ونزلت\nفك الضغط وشغل: cd BOT && npm install && npm start';
+}catch(e){out.textContent='حصلت مشكلة في التحميل، جرب تاني ⚠️';}
+btn.disabled=false;
+}
+function sendSug(){
+if(!sugIn.value.trim())return;
+db.collection('suggestions').add({text:sugIn.value.trim(),at:new Date()})
+.then(()=>{sugIn.value='';alert('وصل اقتراحك 🔥');});
+}
+function login(){
+firebase.auth().signInWithEmailAndPassword(admEmail.value.trim(),admPass.value)
+.catch(()=>loginOut.textContent='الايميل او الباسورد غلط ⚠️');
+}
+firebase.auth().onAuthStateChanged(u=>{
+loginCard.style.display=u?'none':'block';
+panel.style.display=u?'block':'none';
+});
+function toggleDl(){
+db.doc('settings/public').update({downloadEnabled:!S.downloadEnabled})
+.then(()=>admOut.textContent='اتغير مفتاح التحميل ✅');
+}
+function saveSettings(){
+db.doc('settings/public').update({
+botVersion:setVer.value.trim(),botZipUrl:setUrl.value.trim(),
+announcement:setAnn.value.trim(),closedMessage:setClosed.value.trim()})
+.then(()=>admOut.textContent='اتحفظت الاعدادات ✅');
+}
+function setList(col,add){
+const n=blockNum.value.replace(/\D/g,'');
+if(n.length<10){admOut.textContent='اكتب رقم صح بكود الدولة ⚠️';return;}
+const ref=db.collection(col).doc(n);
+(add?ref.set({at:new Date()}):ref.delete())
+.then(()=>admOut.textContent='تمام ✅ '+n);
+}
+</script>
+</body>
+</html>
