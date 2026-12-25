@@ -4,78 +4,101 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHADOW SYSTEM</title>
-<meta name="theme-color" content="#0a0a12">
+<meta name="theme-color" content="#05050d">
 <style>
 *{box-sizing:border-box;font-family:system-ui,sans-serif}
-body{margin:0;background:#0a0a12;color:#eee;padding-bottom:80px}
-header{text-align:center;padding:28px 16px 10px}
-h1{margin:0;font-size:30px;letter-spacing:2px;background:linear-gradient(90deg,#a855f7,#ec4899);-webkit-background-clip:text;color:transparent}
-.sub{color:#999;margin-top:6px}
-#announce{background:#1c1030;border:1px solid #7c3aed;margin:14px;padding:12px;border-radius:14px;text-align:center}
-section{display:none;padding:14px;max-width:640px;margin:auto}
-section.active{display:block}
-.card{background:#14141f;border:1px solid #26263a;border-radius:16px;padding:16px;margin-bottom:14px}
-.card h3{margin:0 0 10px}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#0d0d16;color:#eee;font-size:16px}
-button{width:100%;padding:13px;margin:8px 0;border:0;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
-button.ghost{background:#22223a}
+body{margin:0;background:#05050d;color:#e8e8f5;padding-bottom:92px;overflow-x:hidden}
+#rain{position:fixed;inset:0;z-index:0;opacity:.32}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none}
+.o1{width:320px;height:320px;background:#7c3aed;top:-120px;right:-80px;opacity:.5}
+.o2{width:280px;height:280px;background:#0891b2;bottom:-100px;left:-80px;opacity:.4}
+.wrap{position:relative;z-index:1}
+header{text-align:center;padding:44px 16px 8px}
+.logo{font-size:15px;letter-spacing:6px;color:#22d3ee;direction:ltr}
+h1{margin:8px 0 0;font-size:38px;letter-spacing:3px;direction:ltr;background:linear-gradient(90deg,#c084fc,#e879f9,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 42px rgba(168,85,247,.25)}
+.by{color:#8b8bb3;margin-top:8px;letter-spacing:3px;font-size:13px}
+.line{width:120px;height:2px;margin:18px auto 0;background:linear-gradient(90deg,transparent,#a855f7,#22d3ee,transparent)}
+#announce{max-width:640px;margin:20px auto 0;width:calc(100% - 28px);background:rgba(124,58,237,.12);border:1px solid rgba(168,85,247,.45);backdrop-filter:blur(12px);padding:14px;border-radius:16px;text-align:center;box-shadow:0 0 28px rgba(124,58,237,.18)}
+section{display:none;padding:18px 14px;max-width:660px;margin:auto}
+section.active{display:block;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:rgba(18,18,36,.62);border:1px solid rgba(139,92,246,.28);border-radius:20px;padding:20px;margin-bottom:16px;backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.card h3{margin:0 0 14px;font-size:18px}
+.card h3:before{content:"// ";color:#22d3ee;direction:ltr}
+.stats{display:flex;gap:12px;margin-bottom:16px}
+.stat{flex:1;text-align:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px 6px}
+.stat b{display:block;font-size:20px;color:#e879f9;direction:ltr}
+.stat span{color:#8b8bb3;font-size:13px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 12px #22c55e;margin-left:6px}
+.dot.off{background:#ef4444;box-shadow:0 0 12px #ef4444}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid rgba(139,92,246,.35);background:rgba(5,5,16,.75);color:#eee;font-size:16px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:14px;background:linear-gradient(90deg,#7c3aed,#c026d3,#0891b2);background-size:180% 100%;color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:.3s;box-shadow:0 8px 26px rgba(147,51,234,.35)}
+button:hover{background-position:100% 0}
+button.ghost{background:rgba(255,255,255,.05);border:1px solid rgba(139,92,246,.4);box-shadow:none}
 button:disabled{opacity:.4}
-nav{position:fixed;bottom:0;left:0;right:0;background:#10101c;border-top:1px solid #26263a;display:flex;z-index:9}
-nav button{flex:1;background:none;border-radius:0;margin:0;padding:12px 2px;font-size:13px;color:#aaa}
-nav button.on{color:#c084fc}
-.out{background:#0d0d16;border:1px dashed #444;border-radius:10px;padding:12px;word-break:break-all;white-space:pre-wrap}
-small{color:#888}
+nav{position:fixed;bottom:12px;left:12px;right:12px;max-width:640px;margin:auto;background:rgba(12,12,26,.82);border:1px solid rgba(139,92,246,.35);border-radius:20px;display:flex;z-index:9;backdrop-filter:blur(16px);box-shadow:0 14px 44px rgba(0,0,0,.6)}
+nav button{flex:1;background:none;box-shadow:none;border-radius:16px;margin:5px 3px;padding:10px 2px;font-size:12px;color:#8b8bb3}
+nav button svg{display:block;margin:0 auto 4px;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:#fff;background:linear-gradient(135deg,rgba(124,58,237,.55),rgba(8,145,178,.45))}
+.out{background:rgba(0,0,0,.5);border:1px dashed rgba(34,211,238,.4);border-radius:12px;padding:13px;word-break:break-all;white-space:pre-wrap;color:#a5f3fc;min-height:20px}
+small{color:#8b8bb3}
 .row{display:flex;gap:8px}.row>*{flex:1}
+code{direction:ltr;display:block;text-align:left}
+p{line-height:1.9;color:#c9c9e3}
 </style>
 </head>
 <body>
+<canvas id="rain"></canvas>
+<div class="orb o1"></div><div class="orb o2"></div>
+<div class="wrap">
 <header>
+<div class="logo">&lt;/&gt;</div>
 <h1>SHADOW SYSTEM</h1>
-<div class="sub">by Kira 🖤</div>
+<div class="by">BY KIRA</div>
+<div class="line"></div>
 </header>
 <div id="announce">جاري التحميل...</div>
 
 <section id="home" class="active">
-<div class="card"><h3>🤖 حالة البوت</h3>
-<p>احدث نسخة: <b id="ver">...</b></p>
-<p>التحميل: <b id="dlState">...</b></p>
-<button onclick="go('create')">انشئ نسخة بوتك ⚡</button></div>
-<div class="card"><h3>🎲 فاجئني</h3><button class="ghost" onclick="surprise()">وديني لاداة عشوائية</button></div>
+<div class="card"><h3>حالة النظام</h3>
+<div class="stats">
+<div class="stat"><b id="ver">...</b><span>احدث نسخة</span></div>
+<div class="stat"><b id="dlState">...</b><span>حالة التحميل</span></div>
+</div>
+<button onclick="go('create')">انشئ نسخة بوتك</button></div>
+<div class="card"><h3>ادوات سريعة</h3>
+<p>مزخرف نصوص، صانع روابط و QR، مولد باسورد وحاسبات، كله شغال من موبايلك على طول.</p>
+<button class="ghost" onclick="surprise()">وديني لاداة عشوائية</button></div>
 </section>
 
 <section id="tools">
-<div class="card"><h3>✨ مزخرف نصوص</h3>
+<div class="card"><h3>مزخرف نصوص</h3>
 <input id="decIn" placeholder="اكتب اسمك او كلامك">
 <button onclick="decorate()">زخرف</button><div class="out" id="decOut"></div></div>
-
-<div class="card"><h3>🟢 صانع رابط واتساب</h3>
+<div class="card"><h3>صانع رابط واتساب</h3>
 <input id="waNum" placeholder="الرقم بكود الدولة 2010...">
 <input id="waMsg" placeholder="الرسالة الجاهزة">
 <button onclick="waLink()">اعمل الرابط</button><div class="out" id="waOut"></div></div>
-
-<div class="card"><h3>🔳 صانع QR</h3>
+<div class="card"><h3>صانع QR</h3>
 <input id="qrIn" placeholder="رابط او كلام">
 <button onclick="makeQr()">اعمل QR</button>
-<div style="text-align:center"><img id="qrImg" style="max-width:220px;border-radius:12px"></div></div>
-
-<div class="card"><h3>🔐 مولد باسورد</h3>
+<div style="text-align:center"><img id="qrImg" style="max-width:220px;border-radius:14px;margin-top:8px"></div></div>
+<div class="card"><h3>مولد باسورد</h3>
 <button onclick="genPass()">ولد باسورد قوي</button><div class="out" id="passOut"></div></div>
-
-<div class="card"><h3>🔢 عداد كلمات</h3>
+<div class="card"><h3>عداد كلمات</h3>
 <textarea id="wcIn" rows="3" placeholder="حط الكلام هنا" oninput="countWords()"></textarea>
 <div class="out" id="wcOut">0 كلمة | 0 حرف</div></div>
-
-<div class="card"><h3>🎂 حاسبة عمر</h3>
+<div class="card"><h3>حاسبة عمر</h3>
 <input type="date" id="birth">
 <button onclick="age()">احسب</button><div class="out" id="ageOut"></div></div>
-
-<div class="card"><h3>🎡 اختيار عشوائي</h3>
+<div class="card"><h3>اختيار عشوائي</h3>
 <textarea id="randIn" rows="3" placeholder="كل اختيار في سطر"></textarea>
 <button onclick="pick()">اختار واحد</button><div class="out" id="randOut"></div></div>
 </section>
 
 <section id="create">
-<div class="card"><h3>🤖 انشئ نسخة بوت خاصة بيك</h3>
+<div class="card"><h3>انشئ نسخة بوت خاصة بيك</h3>
 <input id="botName" placeholder="اسم البوت">
 <input id="ownerName" placeholder="اسمك">
 <input id="ownerNum" placeholder="رقمك بكود الدولة 2010...">
@@ -84,58 +107,58 @@ small{color:#888}
 <select id="prefix"><option>.</option><option>!</option><option>#</option><option>/</option></select>
 <input id="footer" placeholder="فوتر البوت (اختياري)">
 </div>
-<button id="createBtn" onclick="createBot()">انشئ وحمل نسختي ⚡</button>
+<button id="createBtn" onclick="createBot()">انشئ وحمل نسختي</button>
 <div class="out" id="createOut">بياناتك بتتحط جوه النسخة على موبايلك، ومبتتبعتش لحد.</div>
 </div>
 </section>
 
 <section id="help">
-<div class="card"><h3>💻 اكواد تريميكس</h3>
-<p>تثبيت الاساسيات</p><div class="out">pkg update -y && pkg install nodejs git ffmpeg -y</div>
-<button class="ghost" onclick="copyTxt('pkg update -y && pkg install nodejs git ffmpeg -y')">نسخ</button>
-<p>تشغيل البوت بعد فك الضغط</p><div class="out">cd BOT && npm install && npm start</div>
-<button class="ghost" onclick="copyTxt('cd BOT && npm install && npm start')">نسخ</button></div>
-<div class="card"><h3>🛠️ حل المشاكل</h3>
+<div class="card"><h3>اكواد تريميكس</h3>
+<p>تثبيت الاساسيات</p><div class="out"><code>pkg update -y && pkg install nodejs git ffmpeg -y</code></div>
+<button class="ghost" onclick="copyTxt('pkg update -y && pkg install nodejs git ffmpeg -y')">نسخ الكود</button>
+<p>تشغيل البوت بعد فك الضغط</p><div class="out"><code>cd BOT && npm install && npm start</code></div>
+<button class="ghost" onclick="copyTxt('cd BOT && npm install && npm start')">نسخ الكود</button></div>
+<div class="card"><h3>حل المشاكل</h3>
 <p><b>البوت مش بيرد؟</b> اتاكد ان النت شغال وانك رابط الرقم صح، واقفل تريميكس وافتحه وشغل تاني.</p>
 <p><b>كود الربط مش بييجي؟</b> اتاكد ان رقم البوت مكتوب بكود الدولة من غير + ومن غير صفر في الاول.</p></div>
-<div class="card"><h3>💡 اقترح ميزة</h3>
+<div class="card"><h3>اقترح ميزة</h3>
 <textarea id="sugIn" rows="3" placeholder="نفسك في ايه يضاف؟"></textarea>
 <button onclick="sendSug()">ابعت الاقتراح</button></div>
 </section>
 
 <section id="admin">
-<div class="card" id="loginCard"><h3>👑 دخول المالك</h3>
+<div class="card" id="loginCard"><h3>دخول المالك</h3>
 <input id="admEmail" placeholder="الايميل">
 <input id="admPass" type="password" placeholder="الباسورد">
 <button onclick="login()">دخول</button><div class="out" id="loginOut"></div></div>
-
-<div class="card" id="panel" style="display:none"><h3>👑 لوحة التحكم</h3>
+<div class="card" id="panel" style="display:none"><h3>لوحة التحكم</h3>
 <button id="toggleBtn" onclick="toggleDl()">...</button>
 <label><small>رقم النسخة</small></label><input id="setVer">
 <label><small>لينك ملف البوت</small></label><input id="setUrl">
 <label><small>اعلان الموقع</small></label><input id="setAnn">
 <label><small>رسالة قفل التحميل</small></label><input id="setClosed">
 <button onclick="saveSettings()">حفظ الاعدادات</button>
-<hr>
+<hr style="border-color:rgba(139,92,246,.3)">
 <input id="blockNum" placeholder="رقم للحظر او VIP">
 <div class="row">
-<button class="ghost" onclick="setList('blocklist',true)">حظر 🚫</button>
+<button class="ghost" onclick="setList('blocklist',true)">حظر</button>
 <button class="ghost" onclick="setList('blocklist',false)">فك حظر</button>
 </div>
 <div class="row">
-<button class="ghost" onclick="setList('vip',true)">VIP ⭐</button>
+<button class="ghost" onclick="setList('vip',true)">VIP</button>
 <button class="ghost" onclick="setList('vip',false)">شيل VIP</button>
 </div>
 <div class="out" id="admOut"></div>
-<button class="ghost" onclick="firebase.auth().signOut()">خروج</button></div>
+<button class="ghost" onclick="firebase.auth().signOut()">تسجيل خروج</button></div>
 </section>
+</div>
 
 <nav>
-<button class="on" onclick="go('home',this)">🏠<br>الرئيسية</button>
-<button onclick="go('tools',this)">⚡<br>الادوات</button>
-<button onclick="go('create',this)">🤖<br>انشئ بوتك</button>
-<button onclick="go('help',this)">🛠️<br>المساعدة</button>
-<button onclick="go('admin',this)">👑<br>المالك</button>
+<button class="on" onclick="go('home',this)"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>الرئيسية</button>
+<button onclick="go('tools',this)"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>الادوات</button>
+<button onclick="go('create',this)"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>انشئ بوتك</button>
+<button onclick="go('help',this)"><svg viewBox="0 0 24 24"><path d="M14 7a4 4 0 1 0 5 5L9 22l-4-4L15 8"/><path d="M14 7l3 3"/></svg>المساعدة</button>
+<button onclick="go('admin',this)"><svg viewBox="0 0 24 24"><path d="M3 18h18M4 18L2 8l6 4 4-7 4 7 6-4-2 10z"/></svg>المالك</button>
 </nav>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -143,6 +166,21 @@ small{color:#888}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
+const cv=document.getElementById('rain'),ctx=cv.getContext('2d');
+let cols,drops;
+function sizeRain(){cv.width=innerWidth;cv.height=innerHeight;cols=Math.floor(cv.width/18);drops=Array(cols).fill(0).map(()=>Math.random()*40);}
+sizeRain();addEventListener('resize',sizeRain);
+const chars='01<>/{}[]();=+$#SHADOWSYSTEM';
+setInterval(()=>{
+ctx.fillStyle='rgba(5,5,13,.14)';ctx.fillRect(0,0,cv.width,cv.height);
+ctx.font='15px monospace';
+for(let i=0;i<cols;i++){
+ctx.fillStyle=Math.random()>.85?'#22d3ee':'#8b5cf6';
+ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*18,drops[i]*18);
+if(drops[i]*18>cv.height&&Math.random()>.976)drops[i]=0;
+drops[i]++;
+}},55);
+
 firebase.initializeApp({
 apiKey:"AIzaSyCSFzja4PkPqly9NFUegQSO2vnsK8q7hYE",
 authDomain:"shadow-system-5e584.firebaseapp.com",
@@ -156,20 +194,21 @@ let S={};
 db.doc('settings/public').onSnapshot(d=>{
 S=d.data()||{};
 document.getElementById('announce').textContent=S.announcement||'اهلا بيك في SHADOW SYSTEM';
-document.getElementById('ver').textContent=S.botVersion||'-';
-document.getElementById('dlState').textContent=S.downloadEnabled?'مفتوح 🟢':'مقفول 🔴';
-document.getElementById('toggleBtn').textContent=S.downloadEnabled?'اقفل التحميل عن الكل 🔴':'افتح التحميل 🟢';
+document.getElementById('ver').textContent='v'+(S.botVersion||'-');
+document.getElementById('dlState').innerHTML='<span class="dot'+(S.downloadEnabled?'':' off')+'"></span>'+(S.downloadEnabled?'مفتوح':'مقفول');
+document.getElementById('toggleBtn').textContent=S.downloadEnabled?'اقفل التحميل عن الكل':'افتح التحميل';
 setVer.value=S.botVersion||'';setUrl.value=S.botZipUrl||'';
 setAnn.value=S.announcement||'';setClosed.value=S.closedMessage||'';
 });
 function go(id,btn){
 document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
-if(btn){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+const map={home:0,tools:1,create:2,help:3,admin:4};
+document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===map[id]));
 window.scrollTo(0,0);
 }
 function surprise(){go('tools');}
-function copyTxt(t){navigator.clipboard.writeText(t);alert('اتنسخ ✅');}
+function copyTxt(t){navigator.clipboard.writeText(t);alert('اتنسخ');}
 function decorate(){
 const t=decIn.value.trim();if(!t)return;
 const bold=t.replace(/[A-Za-z0-9]/g,c=>{
@@ -177,7 +216,7 @@ const code=c.charCodeAt(0);
 if(c>='A'&&c<='Z')return String.fromCodePoint(0x1D5D4+code-65);
 if(c>='a'&&c<='z')return String.fromCodePoint(0x1D5EE+code-97);
 return String.fromCodePoint(0x1D7EC+code-48);});
-decOut.textContent='🖤 '+bold+' 🖤\n✦ '+t+' ✦\n『 '+t+' 』\n⚡ '+t+' ⚡';
+decOut.textContent='[ '+bold+' ]\n'+t.split('').join(' ')+'\n<< '+t+' >>\n// '+t;
 }
 function waLink(){
 const n=waNum.value.replace(/\D/g,'');
@@ -198,11 +237,11 @@ if(!birth.value)return;
 const b=new Date(birth.value),n=new Date();
 let a=n.getFullYear()-b.getFullYear();
 if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;
-ageOut.textContent='عمرك '+a+' سنة 🎂';
+ageOut.textContent='عمرك '+a+' سنة';
 }
 function pick(){
 const arr=randIn.value.split('\n').filter(x=>x.trim());
-if(arr.length)randOut.textContent='🎉 '+arr[Math.floor(Math.random()*arr.length)];
+if(arr.length)randOut.textContent=arr[Math.floor(Math.random()*arr.length)];
 }
 async function exists(col,num){
 try{const d=await db.collection(col).doc(num).get();return d.exists;}catch(e){return false;}
@@ -212,12 +251,12 @@ const out=createOut,btn=createBtn;
 const owner=ownerNum.value.replace(/\D/g,'');
 const pair=pairNum.value.replace(/\D/g,'');
 if(!botName.value.trim()||!ownerName.value.trim()||owner.length<10||pair.length<10){
-out.textContent='كمل البيانات والارقام بكود الدولة ⚠️';return;}
+out.textContent='كمل البيانات والارقام بكود الدولة';return;}
 btn.disabled=true;out.textContent='بنتاكد من الصلاحية...';
 try{
-if(await exists('blocklist',owner)){out.textContent='🚫 التحميل موقوف عن الرقم ده';return;}
+if(await exists('blocklist',owner)){out.textContent='التحميل موقوف عن الرقم ده';btn.disabled=false;return;}
 const vip=await exists('vip',owner);
-if(!S.downloadEnabled&&!vip){out.textContent='🔴 '+(S.closedMessage||'التحميل متوقف مؤقتا');return;}
+if(!S.downloadEnabled&&!vip){out.textContent=S.closedMessage||'التحميل متوقف مؤقتا';btn.disabled=false;return;}
 out.textContent='بننزل احدث نسخة v'+(S.botVersion||'')+' ...';
 const res=await fetch(S.botZipUrl);
 if(!res.ok)throw new Error('download');
@@ -244,18 +283,18 @@ a.href=URL.createObjectURL(blob);
 a.download=botName.value.trim().replace(/\s+/g,'-')+'-bot.zip';
 a.click();
 db.collection('downloads').add({owner:owner,bot:botName.value.trim(),version:S.botVersion||'',at:new Date()}).catch(()=>{});
-out.textContent='✅ نسختك جاهزة ونزلت\nفك الضغط وشغل: cd BOT && npm install && npm start';
-}catch(e){out.textContent='حصلت مشكلة في التحميل، جرب تاني ⚠️';}
+out.textContent='نسختك جاهزة ونزلت\nفك الضغط وشغل: cd BOT && npm install && npm start';
+}catch(e){out.textContent='حصلت مشكلة في التحميل، جرب تاني';}
 btn.disabled=false;
 }
 function sendSug(){
 if(!sugIn.value.trim())return;
 db.collection('suggestions').add({text:sugIn.value.trim(),at:new Date()})
-.then(()=>{sugIn.value='';alert('وصل اقتراحك 🔥');});
+.then(()=>{sugIn.value='';alert('وصل اقتراحك');});
 }
 function login(){
 firebase.auth().signInWithEmailAndPassword(admEmail.value.trim(),admPass.value)
-.catch(()=>loginOut.textContent='الايميل او الباسورد غلط ⚠️');
+.catch(()=>loginOut.textContent='الايميل او الباسورد غلط');
 }
 firebase.auth().onAuthStateChanged(u=>{
 loginCard.style.display=u?'none':'block';
@@ -263,20 +302,20 @@ panel.style.display=u?'block':'none';
 });
 function toggleDl(){
 db.doc('settings/public').update({downloadEnabled:!S.downloadEnabled})
-.then(()=>admOut.textContent='اتغير مفتاح التحميل ✅');
+.then(()=>admOut.textContent='اتغير مفتاح التحميل');
 }
 function saveSettings(){
 db.doc('settings/public').update({
 botVersion:setVer.value.trim(),botZipUrl:setUrl.value.trim(),
 announcement:setAnn.value.trim(),closedMessage:setClosed.value.trim()})
-.then(()=>admOut.textContent='اتحفظت الاعدادات ✅');
+.then(()=>admOut.textContent='اتحفظت الاعدادات');
 }
 function setList(col,add){
 const n=blockNum.value.replace(/\D/g,'');
-if(n.length<10){admOut.textContent='اكتب رقم صح بكود الدولة ⚠️';return;}
+if(n.length<10){admOut.textContent='اكتب رقم صح بكود الدولة';return;}
 const ref=db.collection(col).doc(n);
 (add?ref.set({at:new Date()}):ref.delete())
-.then(()=>admOut.textContent='تمام ✅ '+n);
+.then(()=>admOut.textContent='تمام '+n);
 }
 </script>
 </body>
