@@ -986,5 +986,112 @@ renderCustom();renderAdminLists();checkAdminLink();
 });
 })();
 </script>
+  <style>
+:root{--g:#00ff66!important;--p:#ff0055!important}
+.themeRow{display:none!important}
+button{background:#00e65c!important;color:#001a0a!important;box-shadow:0 6px 20px rgba(0,255,102,.22)!important}
+button.pink{background:#ff0055!important;color:#fff!important;box-shadow:0 6px 20px rgba(255,0,85,.25)!important}
+button.ghost{background:rgba(255,255,255,.04)!important;border:1.5px solid #00ff66!important;color:#f2f2f2!important;box-shadow:none!important}
+nav button{background:none!important;box-shadow:none!important;color:#aaa!important}
+nav button.on{background:#00e65c!important;color:#001a0a!important}
+.pillbtn{background:rgba(0,0,0,.7)!important;color:#fff!important;box-shadow:none!important}
+.stat{overflow:visible}
+.stat b{color:#00ff66!important;line-height:1.5}
+.stat span{display:block;line-height:1.7}
+.reveal{opacity:1!important;transform:none!important}
+.skillFill{background:#00e65c!important}
+#xpFill{background:#00e65c!important}
+#fab{width:auto!important;height:50px!important;border-radius:999px!important;background:#0b120c!important;color:#fff!important;border:1.5px solid #00ff66!important;font-size:14px!important;font-weight:900;padding:0 18px 0 14px!important;display:flex;align-items:center;gap:8px;box-shadow:0 12px 32px rgba(0,0,0,.65)!important}
+#fab svg{width:22px;height:22px;fill:#00ff66}
+#fab.open{transform:none!important;border-color:#ff0055!important}
+#fab.open svg{fill:#ff0055}
+.fabOpt{width:auto!important;height:46px!important;border-radius:999px!important;padding:0 16px!important;font-weight:900;font-size:13.5px;gap:8px;color:#fff!important}
+#fabWa{background:#128c4a!important;bottom:142px}
+#fabChat{background:#0b120c!important;border:1.5px solid #ff0055!important;bottom:196px}
+.fabOpt svg{width:20px;height:20px}
+#topBtn{background:#0b120c!important;color:#00ff66!important;border:1.5px solid #00ff66!important;box-shadow:none!important}
+.proj b{color:#00ff66!important}
+.cmdCat h4{color:#00ff66!important}
+.cmdCat:nth-child(even) h4{color:#ff0055!important}
+</style>
+<script>
+(function(){
+localStorage.setItem('kiraColor','green');
+document.documentElement.style.setProperty('--g','#00ff66');
+document.documentElement.style.setProperty('--p','#ff0055');
+
+document.querySelectorAll('.card').forEach(c=>{
+if(c.querySelector('h3')&&c.querySelector('h3').textContent.includes('مهاراتي'))c.remove();
+});
+
+const fab=document.getElementById('fab');
+if(fab)fab.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 2a8 8 0 0 0-8 8v5a3 3 0 0 0 3 3h1v-8H6.2A6 6 0 0 1 12 4a6 6 0 0 1 5.8 6H16v8h1a3 3 0 0 0 3-3v-5a8 8 0 0 0-8-8zm4 14h-2v3a3 3 0 0 1-3 3h-2v-2h2a1 1 0 0 0 1-1v-3h4z"/></svg>الدعم';
+const wa=document.getElementById('fabWa');
+if(wa)wa.insertAdjacentHTML('beforeend','<span>واتساب</span>');
+const ch=document.getElementById('fabChat');
+if(ch)ch.insertAdjacentHTML('beforeend','<span>شات الدعم</span>');
+})();
+</script>
+  <style>
+html{font-size:13.5px}
+body{padding-bottom:66px;background:#070807}
+#rain{opacity:.16}
+.scan{display:none!important}
+.wrap{max-width:540px;margin:auto}
+.top{padding:10px 12px}
+.pillbtn{padding:5px 12px;font-size:10.5px;border-width:1px}
+#announce{width:calc(100% - 24px);padding:8px 10px;font-size:13px;border-radius:11px;border-width:1px}
+#xpBar{width:calc(100% - 24px);padding:7px 12px;font-size:12px;margin-top:10px}
+.hero{padding:16px 12px 2px}
+.avatar{width:104px;height:104px}
+.avatar img{width:88px;height:88px;inset:8px;border-width:1px}
+.ring{border-width:2px}
+.ring2{inset:-8px}
+h1{font-size:27px;letter-spacing:3px;margin-top:14px}
+h1 .g{text-shadow:none}
+h1 .p{text-shadow:none}
+.verified{width:17px;height:17px}
+.status{margin-top:9px;padding:4px 14px;font-size:12.5px;border-width:1px}
+.typing{font-size:14px;min-height:21px;margin-top:11px}
+.dev{font-size:12px;letter-spacing:4px;margin-top:6px}
+.quote{font-size:13px;margin-top:8px}
+#clock{font-size:10.5px;margin-top:7px}
+.heroBtns{margin-top:14px;gap:8px}
+.heroBtns button{padding:8px 20px;font-size:13px}
+section{padding:12px 12px;max-width:540px}
+.card{background:rgba(13,15,13,.88);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:13px;margin-bottom:10px;box-shadow:none;backdrop-filter:blur(8px)}
+.card h3{font-size:14px;margin-bottom:10px}
+button{padding:9px 14px;font-size:13.5px;border-radius:11px;box-shadow:none!important;margin:5px 0}
+.heroBtns button,nav button,.pillbtn,#fab,.fabOpt{border-radius:999px}
+input,select,textarea{padding:9px 11px;font-size:13.5px;border-radius:10px;border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.out{padding:10px;font-size:13px;border-radius:10px}
+p{line-height:1.75;font-size:13.5px}
+.stats{gap:9px}
+.stat{padding:10px 4px;border-radius:12px;border-color:rgba(255,255,255,.09)}
+.stat b{font-size:16px}
+.stat span{font-size:11.5px}
+.chip{padding:5px 11px;font-size:12px;border-color:rgba(0,255,102,.3)}
+.cmdCat{margin-bottom:13px}
+.cmdCat h4{font-size:13.5px;margin-bottom:7px}
+.projGrid{gap:9px}
+.proj{padding:12px;border-radius:13px;border-color:rgba(255,255,255,.1)}
+.proj p{font-size:12.5px}
+.devInfo img{width:56px;height:56px}
+.infoRow{padding:7px 2px;font-size:13px}
+.switchRow{padding:8px 2px;font-size:13px}
+nav{bottom:8px;left:10px;right:10px;max-width:520px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(10,12,10,.92);padding:3px}
+nav button{font-size:9.5px;padding:5px 1px;border-radius:12px}
+nav button svg{width:16px;height:16px;margin-bottom:2px}
+#fab{height:44px!important;font-size:13px!important;bottom:74px;right:12px}
+.fabOpt{height:42px!important;font-size:12.5px;right:14px}
+#fabWa{bottom:126px}
+#fabChat{bottom:176px}
+#chatBox{bottom:126px;right:12px;left:12px;border-radius:16px;border-width:1px}
+#chatMsgs{height:240px;padding:11px}
+#topBtn{width:38px;height:38px;bottom:74px;left:12px;font-size:16px}
+#toast{bottom:74px;font-size:13px;padding:8px 16px}
+label{font-size:12.5px}
+small{font-size:11.5px}
+</style>
 </body>
 </html>
