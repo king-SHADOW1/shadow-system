@@ -522,5 +522,292 @@ const sg=await db.collection('suggestions').orderBy('at','desc').limit(20).get()
 suggestionsView.innerHTML=(!sg||sg.empty)?'<p>لسه مفيش اقتراحات</p>':sg.docs.map(d=>'<div class="listItem"><span>'+(d.data().text||'')+'</span><button class="mini ghost" onclick="delDoc(\'suggestions\',\''+d.id+'\')">حذف</button></div>').join('');
 }
 </script>
+  <style>
+#boot{position:fixed;inset:0;z-index:99;background:#000;color:#00ff66;font-family:monospace;padding:34px 22px;font-size:15px;line-height:2;direction:ltr;text-align:left;transition:.5s}
+#boot.hide{opacity:0;pointer-events:none}
+.spark{position:fixed;z-index:60;width:7px;height:7px;border-radius:50%;pointer-events:none}
+#xpBar{max-width:640px;margin:14px auto 0;width:calc(100% - 28px);background:rgba(255,255,255,.06);border:1px solid rgba(0,255,102,.4);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
+#xpFill{height:8px;border-radius:999px;background:linear-gradient(90deg,#00ff66,#ff0055);width:0%;transition:.6s;margin-top:6px}
+.themeRow{display:flex;gap:9px;justify-content:center;margin-top:14px}
+.themeDot{width:30px;height:30px;border-radius:50%;border:2px solid #fff3;cursor:pointer;padding:0;box-shadow:none}
+.skill{margin:12px 0}
+.skill span{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.skillBar{height:9px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin-top:5px}
+.skillFill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--g),var(--p));transition:1.2s}
+.projGrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.proj{border:1px solid rgba(0,255,102,.35);border-radius:16px;padding:15px;background:rgba(255,255,255,.03)}
+.proj b{color:var(--g)}
+.proj p{font-size:13.5px;margin:7px 0}
+.proj button{padding:8px;font-size:13px}
+.faq{border-bottom:1px solid rgba(255,255,255,.1);padding:11px 2px;cursor:pointer;font-weight:700}
+.faq div{display:none;color:#bbb;font-weight:400;padding-top:8px;line-height:1.9}
+.faq.open div{display:block}
+#topBtn{position:fixed;bottom:86px;left:14px;width:44px;height:44px;border-radius:50%;z-index:30;display:none;font-size:19px;padding:0}
+body.rainbow{animation:rainbow 2.5s linear infinite}
+@keyframes rainbow{0%{filter:hue-rotate(0)}100%{filter:hue-rotate(360deg)}}
+.confetti{position:fixed;top:-12px;z-index:70;width:9px;height:14px;pointer-events:none}
+</style>
+<script>
+(function(){
+const boot=document.createElement('div');boot.id='boot';document.body.appendChild(boot);
+const lines=['> KIRA SYSTEM v2.0','> loading modules........ OK','> connecting database.... OK','> matrix rain............ OK','> welcome, visitor'];
+let li=0;
+const bt=setInterval(()=>{
+boot.innerHTML+=lines[li]+'<br>';li++;
+if(li>=lines.length){clearInterval(bt);setTimeout(()=>{boot.classList.add('hide');setTimeout(()=>boot.remove(),600);},450);}
+},260);
+boot.onclick=()=>boot.remove();
+
+const themes={green:['#00ff66','#ff0055'],purple:['#a855f7','#22d3ee'],gold:['#fbbf24','#f97316'],blue:['#38bdf8','#818cf8'],red:['#ef4444','#f43f5e']};
+function setTheme(name){
+const t=themes[name];if(!t)return;
+document.documentElement.style.setProperty('--g',t[0]);
+document.documentElement.style.setProperty('--p',t[1]);
+localStorage.setItem('kiraColor',name);
+}
+setTheme(localStorage.getItem('kiraColor')||'green');
+const tRow=document.createElement('div');tRow.className='themeRow';
+Object.keys(themes).forEach(k=>{
+const b=document.createElement('button');b.className='themeDot';
+b.style.background='linear-gradient(135deg,'+themes[k][0]+','+themes[k][1]+')';
+b.onclick=()=>{setTheme(k);addXP(5);alert('اتغير لون النظام');};
+tRow.appendChild(b);
+});
+document.querySelector('.heroBtns').after(tRow);
+
+let xp=+(localStorage.getItem('kiraXP')||0);
+const xpBox=document.createElement('div');xpBox.id='xpBar';
+document.getElementById('announce').after(xpBox);
+function renderXP(){
+const lvl=Math.floor(xp/100)+1;
+xpBox.innerHTML='مستواك في النظام: '+lvl+' | نقاطك: '+xp+'<div id="xpFill" style="width:'+(xp%100)+'%"></div>';
+}
+window.addXP=function(n){xp+=n;localStorage.setItem('kiraXP',xp);renderXP();};
+renderXP();
+if(!localStorage.getItem('kiraVisited')){localStorage.setItem('kiraVisited','1');addXP(20);}
+
+addEventListener('click',e=>{
+for(let i=0;i<10;i++){
+const s=document.createElement('div');s.className='spark';
+s.style.background=i%2?'#ff0055':'#00ff66';
+s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+document.body.appendChild(s);
+const a=Math.random()*Math.PI*2,d=40+Math.random()*70;
+s.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px)',opacity:0}],{duration:650,easing:'ease-out'}).onfinish=()=>s.remove();
+}
+});
+
+let taps=0;
+document.querySelector('.avatar').addEventListener('click',()=>{
+taps++;addXP(2);
+if(taps>=7){document.body.classList.toggle('rainbow');taps=0;addXP(50);alert('فتحت الوضع السري');}
+});
+
+const home=document.getElementById('home');
+const extra=document.createElement('div');
+extra.innerHTML=
+'<div class="card"><h3>مهاراتي</h3>'+
+[['بوتات واتساب',95],['حماية الجروبات',92],['العاب واقتصاد',88],['مواقع ولوحات تحكم',85]].map(s=>'<div class="skill"><span>'+s[0]+'<b>'+s[1]+'%</b></span><div class="skillBar"><div class="skillFill" data-w="'+s[1]+'"></div></div></div>').join('')+'</div>'+
+'<div class="card"><h3>مشاريعي</h3><div class="projGrid">'+
+'<div class="proj"><b>SHADOW BOT</b><p>بوت واتساب كامل بحماية والعاب واقتصاد وتحميل.</p><button onclick="go(\'commands\')">شوف الاوامر</button></div>'+
+'<div class="proj"><b>صانع البوتات</b><p>انشئ نسختك الخاصة ببياناتك في ثواني.</p><button class="pink" onclick="go(\'create\')">انشئ نسختك</button></div>'+
+'<div class="proj"><b>ادوات النظام</b><p>مزخرف و QR وروابط وباسورد وحاسبات.</p><button onclick="go(\'tools\')">جرب الادوات</button></div>'+
+'<div class="proj"><b>لوحة المالك</b><p>تحكم كامل في الموقع والتحميل والحظر.</p><button class="pink" onclick="go(\'admin\')">دخول المالك</button></div>'+
+'</div></div>'+
+'<div class="card"><h3>خدماتي</h3>'+
+'<div class="listItem"><span>نسخة بوت جاهزة ببياناتك</span><b>متاح</b></div>'+
+'<div class="listItem"><span>تعديل اوامر واضافة ميزات</span><b>متاح</b></div>'+
+'<div class="listItem"><span>موقع تعريف ولوحة تحكم</span><b>متاح</b></div>'+
+'<button class="pink" onclick="go(\'create\')">اطلب خدمة</button></div>'+
+'<div class="card"><h3>اسئلة شائعة</h3>'+
+'<div class="faq">ازاي انشئ بوت؟<div>ادخل قسم انشئ بوتك، املا بياناتك، وحمل النسخة وشغلها على تريميكس.</div></div>'+
+'<div class="faq">البوت بيشتغل على موبايل؟<div>ايوه، على تريميكس، والاكواد موجودة في قسم المساعدة.</div></div>'+
+'<div class="faq">اقدر اغير اسم البوت والبادئة؟<div>ايوه، من نفس صفحة الانشاء قبل التحميل.</div></div>'+
+'</div>';
+home.appendChild(extra);
+extra.querySelectorAll('.faq').forEach(f=>f.onclick=()=>f.classList.toggle('open'));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{
+if(e.isIntersecting)e.target.style.width=e.target.dataset.w+'%';
+}));
+extra.querySelectorAll('.skillFill').forEach(s=>io2.observe(s));
+
+const topBtn=document.createElement('button');topBtn.id='topBtn';topBtn.textContent='↑';
+document.body.appendChild(topBtn);
+addEventListener('scroll',()=>topBtn.style.display=scrollY>500?'block':'none');
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+window.confetti=function(){
+for(let i=0;i<70;i++){
+const c=document.createElement('div');c.className='confetti';
+c.style.left=Math.random()*100+'vw';
+c.style.background=['#00ff66','#ff0055','#fbbf24','#38bdf8'][i%4];
+document.body.appendChild(c);
+c.animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY(105vh) rotate('+(Math.random()*720)+'deg)'}],{duration:2200+Math.random()*1400,easing:'ease-in'}).onfinish=()=>c.remove();
+}
+};
+const oldCreate=window.createBot;
+if(oldCreate)window.createBot=async function(){await oldCreate();if(createOut.textContent.includes('جاهزة')){confetti();addXP(30);}};
+})();
+</script>
+  <style>
+#waFloat,#chatFloat{position:fixed;bottom:88px;right:14px;width:56px;height:56px;border-radius:50%;z-index:40;display:flex;align-items:center;justify-content:center;padding:0}
+#waFloat{background:#25d366;box-shadow:0 8px 26px rgba(37,211,102,.5)}
+#chatFloat{bottom:154px;background:linear-gradient(135deg,#00ff66,#ff0055);box-shadow:0 8px 26px rgba(255,0,85,.4)}
+#waFloat svg,#chatFloat svg{width:28px;height:28px;fill:#fff}
+#chatBox{position:fixed;bottom:88px;right:14px;left:14px;max-width:380px;margin-left:auto;z-index:41;background:rgba(5,10,6,.97);border:1.5px solid var(--g);border-radius:20px;overflow:hidden;display:none;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+#chatHead{background:linear-gradient(90deg,rgba(0,255,102,.18),rgba(255,0,85,.18));padding:13px 16px;font-weight:900;display:flex;justify-content:space-between;align-items:center}
+#chatMsgs{height:300px;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:9px 13px;border-radius:16px;line-height:1.7;font-size:14.5px;word-break:break-word}
+.msg.me{align-self:flex-start;background:rgba(0,255,102,.16);border:1px solid rgba(0,255,102,.4)}
+.msg.dev{align-self:flex-end;background:rgba(255,0,85,.16);border:1px solid rgba(255,0,85,.45)}
+#chatForm{display:flex;gap:8px;padding:11px;border-top:1px solid rgba(255,255,255,.1)}
+#chatForm input{margin:0}
+#chatForm button{width:auto;padding:10px 20px;margin:0}
+.devInfo{display:flex;gap:14px;align-items:center}
+.devInfo img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--g)}
+.infoRow{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.08);font-weight:700}
+.infoRow span{color:#999}
+.chatItem{border:1px solid rgba(0,255,102,.3);border-radius:14px;padding:11px;margin-bottom:9px;cursor:pointer}
+.chatItem b{color:var(--g)}
+</style>
+<script>
+(function(){
+const WA='https://wa.me/message/UCJPX3NMLWD4C1';
+let cfg={};
+
+const waBtn=document.createElement('a');
+waBtn.id='waFloat';waBtn.href=WA;waBtn.target='_blank';
+waBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg>';
+document.body.appendChild(waBtn);
+
+const chatBtn=document.createElement('button');
+chatBtn.id='chatFloat';
+chatBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2z"/></svg>';
+document.body.appendChild(chatBtn);
+
+const box=document.createElement('div');box.id='chatBox';
+box.innerHTML='<div id="chatHead"><span>دعم KIRA</span><span style="color:#00ff66;font-size:13px">متصل</span></div>'+
+'<div id="chatMsgs"><div class="msg dev">اهلا بيك في نظام كيرا، اكتب رسالتك والمطور هيرد عليك هنا.</div></div>'+
+'<div id="chatForm"><input id="chatIn" placeholder="اكتب رسالتك..."><button id="chatSend">ارسال</button></div>';
+document.body.appendChild(box);
+chatBtn.onclick=()=>{box.style.display=box.style.display==='block'?'none':'block';if(window.addXP)addXP(3);};
+
+let chatId=localStorage.getItem('kiraChatId');
+let unsub=null;
+function listenChat(){
+if(!chatId||unsub)return;
+unsub=db.collection('support').doc(chatId).onSnapshot(d=>{
+if(!d.exists)return;
+const msgs=d.data().messages||[];
+chatMsgs.innerHTML='<div class="msg dev">اهلا بيك في نظام كيرا، اكتب رسالتك والمطور هيرد عليك هنا.</div>'+
+msgs.map(m=>'<div class="msg '+(m.from==='dev'?'dev':'me')+'">'+m.text.replace(/</g,'&lt;')+'</div>').join('');
+chatMsgs.scrollTop=chatMsgs.scrollHeight;
+});
+}
+listenChat();
+async function sendChat(){
+const t=chatIn.value.trim();if(!t)return;
+chatIn.value='';
+if(!chatId){
+const ref=await db.collection('support').add({messages:[{from:'user',text:t,at:Date.now()}],updated:Date.now(),read:false});
+chatId=ref.id;localStorage.setItem('kiraChatId',chatId);listenChat();
+}else{
+await db.collection('support').doc(chatId).update({
+messages:firebase.firestore.FieldValue.arrayUnion({from:'user',text:t,at:Date.now()}),
+updated:Date.now(),read:false});
+}
+}
+document.getElementById('chatSend').onclick=sendChat;
+document.getElementById('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+
+const home=document.getElementById('home');
+const devCard=document.createElement('div');devCard.className='card';
+devCard.innerHTML='<h3>معلومات عن المطور</h3>'+
+'<div class="devInfo"><img id="devImg" src="kira.jpg" onerror="this.src=\'https://api.dicebear.com/9.x/bottts-neutral/svg?seed=KIRA&backgroundColor=0a140a\'">'+
+'<div><b style="font-size:20px">KIRA</b><br><small>SHADOW DEVELOPER</small></div></div>'+
+'<p id="devBio">مطور بوتات واتساب وانظمة حماية ومواقع تحكم، بشتغل في صمت وبخلي النظام يتكلم.</p>'+
+'<div class="infoRow"><span>التخصص</span><b id="devSpec">بوتات واتساب ومواقع</b></div>'+
+'<div class="infoRow"><span>الحالة</span><b id="devState">متاح للخدمات</b></div>'+
+'<div class="infoRow"><span>التواصل</span><b>واتساب او شات الدعم</b></div>'+
+'<div class="row"><button onclick="window.open(\''+WA+'\',\'_blank\')">واتساب المطور</button>'+
+'<button class="pink" onclick="document.getElementById(\'chatFloat\').click()">كلم الدعم</button></div>';
+home.prepend(devCard);
+
+const panel=document.getElementById('panel');
+const adm=document.createElement('div');adm.className='card';
+adm.innerHTML='<h3>تحكمات اضافية</h3>'+
+'<div class="switchRow"><span>زر MENU</span><input type="checkbox" id="swMenu"></div>'+
+'<div class="switchRow"><span>زر واتساب العائم</span><input type="checkbox" id="swWa"></div>'+
+'<div class="switchRow"><span>شات الدعم</span><input type="checkbox" id="swChat"></div>'+
+'<div class="switchRow"><span>قسم معلومات المطور</span><input type="checkbox" id="swDev"></div>'+
+'<label>نبذة المطور</label><textarea id="setBio" rows="3"></textarea>'+
+'<label>التخصص</label><input id="setSpec">'+
+'<label>حالة المطور</label><input id="setDevState">'+
+'<button id="saveExtra">حفظ التحكمات</button>';
+panel.prepend(adm);
+
+const supportCard=document.createElement('div');supportCard.className='card';
+supportCard.innerHTML='<h3>رسايل الدعم</h3><div id="supportList">جاري التحميل...</div>'+
+'<div id="replyArea" style="display:none"><label>ردك على الزائر</label>'+
+'<div class="row"><input id="replyIn" placeholder="اكتب الرد"><button id="replyBtn" style="flex:0 0 90px">رد</button></div></div>';
+panel.appendChild(supportCard);
+
+let replyTo=null;
+async function loadSupport(){
+const snap=await db.collection('support').orderBy('updated','desc').limit(30).get().catch(()=>null);
+const list=document.getElementById('supportList');
+if(!snap||snap.empty){list.innerHTML='<p>لسه مفيش رسايل دعم</p>';return;}
+list.innerHTML=snap.docs.map(d=>{
+const msgs=d.data().messages||[];
+const last=msgs[msgs.length-1]||{};
+return '<div class="chatItem" data-id="'+d.id+'"><b>'+(d.data().read?'':'جديد | ')+msgs.length+' رسالة</b><br>'+
+(last.from==='dev'?'انت: ':'الزائر: ')+String(last.text||'').replace(/</g,'&lt;')+'</div>';
+}).join('');
+list.querySelectorAll('.chatItem').forEach(el=>el.onclick=async()=>{
+replyTo=el.dataset.id;
+document.getElementById('replyArea').style.display='block';
+await db.collection('support').doc(replyTo).update({read:true});
+loadSupport();
+});
+}
+document.getElementById('replyBtn').onclick=async()=>{
+const t=document.getElementById('replyIn').value.trim();
+if(!t||!replyTo)return;
+document.getElementById('replyIn').value='';
+await db.collection('support').doc(replyTo).update({
+messages:firebase.firestore.FieldValue.arrayUnion({from:'dev',text:t,at:Date.now()}),
+updated:Date.now()});
+loadSupport();
+};
+firebase.auth().onAuthStateChanged(u=>{if(u)loadSupport();});
+
+function applyCfg(){
+const menuBtn=[...document.querySelectorAll('.pillbtn')].find(b=>b.textContent.trim()==='MENU');
+if(menuBtn)menuBtn.style.display=(cfg.showMenu===false||cfg.showCommands===false)?'none':'';
+waBtn.style.display=cfg.showWa===false?'none':'flex';
+chatBtn.style.display=cfg.showChat===false?'none':'flex';
+if(cfg.showChat===false)box.style.display='none';
+devCard.style.display=cfg.showDev===false?'none':'';
+if(cfg.devBio)document.getElementById('devBio').textContent=cfg.devBio;
+if(cfg.devSpec)document.getElementById('devSpec').textContent=cfg.devSpec;
+if(cfg.devState)document.getElementById('devState').textContent=cfg.devState;
+if(cfg.avatarUrl)document.getElementById('devImg').src=cfg.avatarUrl;
+swMenu.checked=cfg.showMenu!==false;
+swWa.checked=cfg.showWa!==false;
+swChat.checked=cfg.showChat!==false;
+swDev.checked=cfg.showDev!==false;
+setBio.value=cfg.devBio||'';
+setSpec.value=cfg.devSpec||'';
+setDevState.value=cfg.devState||'';
+}
+db.doc('settings/public').onSnapshot(d=>{cfg=d.data()||{};applyCfg();});
+document.getElementById('saveExtra').onclick=()=>{
+db.doc('settings/public').set({
+showMenu:swMenu.checked,showWa:swWa.checked,showChat:swChat.checked,showDev:swDev.checked,
+devBio:setBio.value.trim(),devSpec:setSpec.value.trim(),devState:setDevState.value.trim()
+},{merge:true}).then(()=>alert('اتحفظت التحكمات'));
+};
+})();
+</script>
 </body>
 </html>
