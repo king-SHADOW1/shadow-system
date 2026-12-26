@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KIRA | SHADOW SYSTEM</title>
 <meta name="theme-color" content="#000000">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Orbitron:wght@600;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:system-ui,sans-serif}
+*{box-sizing:border-box;font-family:'Cairo',system-ui,sans-serif}
 :root{--g:#00ff66;--p:#ff0055;--bg:#000;--card:rgba(10,14,10,.78);--txt:#f2f2f2}
 body.light{--bg:#eef2ee;--card:rgba(255,255,255,.85);--txt:#111}
 body{margin:0;background:var(--bg);color:var(--txt);padding-bottom:84px;overflow-x:hidden;transition:.3s}
@@ -14,17 +15,17 @@ body{margin:0;background:var(--bg);color:var(--txt);padding-bottom:84px;overflow
 .wrap{position:relative;z-index:1}
 .top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;max-width:680px;margin:auto}
 .top .grp{display:flex;gap:7px}
-.pillbtn{width:auto;background:rgba(0,0,0,.65);border:1.5px solid var(--g);color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;letter-spacing:1px;cursor:pointer;font-size:12px;margin:0;box-shadow:none}
+.pillbtn{width:auto;background:rgba(0,0,0,.65);border:1.5px solid var(--g);color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;letter-spacing:1px;cursor:pointer;font-size:12px;margin:0;box-shadow:none;font-family:'Orbitron'}
 .pillbtn.pink{border-color:var(--p)}
 #announce{max-width:640px;margin:4px auto 0;width:calc(100% - 28px);border:1.5px solid var(--p);border-radius:14px;padding:11px;text-align:center;background:rgba(255,0,85,.06);font-weight:700;font-size:15px}
 .hero{text-align:center;padding:22px 16px 4px}
 .avatar{position:relative;width:172px;height:172px;margin:auto;transition:transform .25s}
-.avatar img{width:146px;height:146px;border-radius:50%;object-fit:cover;position:absolute;inset:13px;border:2px solid rgba(255,255,255,.25)}
+.avatar img{width:146px;height:146px;border-radius:50%;object-fit:cover;position:absolute;inset:13px;border:2px solid rgba(255,255,255,.25);background:#0a0f0a}
 .ring{position:absolute;inset:0;border-radius:50%;border:3px dashed var(--g);animation:spin 16s linear infinite}
 .ring2{inset:-11px;border-color:var(--p);animation:spinr 22s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinr{to{transform:rotate(-360deg)}}
-h1{margin:20px 0 0;font-size:46px;letter-spacing:4px;direction:ltr;font-weight:900;position:relative;display:inline-block}
+h1{margin:20px 0 0;font-size:46px;letter-spacing:4px;direction:ltr;font-weight:900;position:relative;display:inline-block;font-family:'Orbitron'}
 h1 .g{color:var(--g);text-shadow:0 0 26px rgba(0,255,102,.65)}
 h1 .p{color:var(--p);text-shadow:0 0 26px rgba(255,0,85,.65)}
 .verified{display:inline-block;vertical-align:super;width:22px;height:22px}
@@ -33,11 +34,11 @@ h1 .p{color:var(--p);text-shadow:0 0 26px rgba(255,0,85,.65)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g);margin-left:7px;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.35}}
 .off .dot{background:var(--p);box-shadow:0 0 12px var(--p)}
-.typing{margin-top:16px;font-size:18px;min-height:27px;color:#ddd}
+.typing{margin-top:16px;font-size:18px;min-height:27px;color:#ddd;font-weight:700}
 body.light .typing{color:#333}
 .typing:after{content:"|";color:var(--g);animation:blink .8s infinite}
 @keyframes blink{50%{opacity:0}}
-.dev{margin-top:9px;letter-spacing:6px;font-size:18px;direction:ltr}
+.dev{margin-top:9px;letter-spacing:6px;font-size:17px;direction:ltr;font-family:'Orbitron'}
 .dev b{color:var(--g)} .dev span{color:var(--p)}
 .quote{color:#bbb;margin-top:11px;font-size:16px}
 body.light .quote{color:#555}
@@ -49,11 +50,13 @@ section.active{display:block;animation:up .35s ease}
 .card{background:var(--card);border:1px solid rgba(0,255,102,.35);border-radius:18px;padding:17px;margin-bottom:14px;backdrop-filter:blur(12px);box-shadow:0 0 30px rgba(0,255,102,.07)}
 .card h3{margin:0 0 12px;font-size:17px}
 .card h3:before{content:"// ";color:var(--p)}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px solid rgba(0,255,102,.4);background:rgba(0,0,0,.7);color:#eee;font-size:16px;outline:none}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px solid rgba(0,255,102,.4);background:rgba(0,0,0,.7);color:#eee;font-size:16px;outline:none;font-family:'Cairo'}
 input:focus,textarea:focus,select:focus{border-color:var(--p)}
+label{font-size:14px;color:#aaa;font-weight:700}
 button{width:100%;padding:12px;margin:7px 0;border:0;border-radius:999px;background:linear-gradient(90deg,#00c853,var(--g));color:#001a0a;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 0 20px rgba(0,255,102,.28)}
 button.pink{background:linear-gradient(90deg,#c4004a,var(--p));color:#fff;box-shadow:0 0 20px rgba(255,0,85,.28)}
 button.ghost{background:rgba(255,255,255,.05);border:1.5px solid var(--g);color:var(--txt);box-shadow:none}
+button.mini{width:auto;padding:6px 16px;font-size:13px;margin:3px}
 button:active{transform:scale(.97)}
 button:disabled{opacity:.4}
 .out{background:rgba(0,0,0,.65);border:1px dashed rgba(0,255,102,.5);border-radius:12px;padding:12px;word-break:break-all;white-space:pre-wrap;color:#9dffc4;min-height:20px}
@@ -70,7 +73,7 @@ code{direction:ltr;display:block;text-align:left}
 .chip:active{background:var(--g);color:#000}
 .stats{display:flex;gap:11px}
 .stat{flex:1;text-align:center;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 6px}
-.stat b{display:block;font-size:20px;color:var(--g);direction:ltr}
+.stat b{display:block;font-size:20px;color:var(--g);direction:ltr;font-family:'Orbitron'}
 .stat span{color:#999;font-size:13px}
 nav{position:fixed;bottom:10px;left:10px;right:10px;max-width:640px;margin:auto;background:rgba(0,0,0,.88);border:1.5px solid rgba(0,255,102,.45);border-radius:18px;display:flex;z-index:9;backdrop-filter:blur(14px);padding:4px}
 nav button{flex:1;width:auto;background:none;box-shadow:none;border-radius:14px;margin:0;padding:7px 1px;font-size:11px;color:#aaa}
@@ -81,17 +84,22 @@ nav button.on{color:#001a0a;background:var(--g)}
 @keyframes glitch{0%,92%,100%{transform:none}93%{transform:translate(-3px,1px) skewX(-4deg)}95%{transform:translate(3px,-1px) skewX(4deg)}97%{transform:translate(-2px,0)}}
 #toast{position:fixed;bottom:86px;left:50%;transform:translate(-50%,20px);background:#031207;border:1.5px solid var(--g);color:#c9ffe0;padding:9px 20px;border-radius:999px;z-index:20;opacity:0;transition:.3s;font-weight:700;pointer-events:none;white-space:nowrap}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-#clock{margin-top:10px;color:#888;direction:ltr;letter-spacing:2px;font-size:13px}
+#clock{margin-top:10px;color:#888;direction:ltr;letter-spacing:2px;font-size:12px;font-family:'Orbitron'}
 .reveal{opacity:0;transform:translateY(18px);transition:.5s}
 .reveal.in{opacity:1;transform:none}
+.switchRow{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.08);font-weight:700}
+.switchRow input{width:22px;height:22px;accent-color:#00ff66;margin:0}
+.listItem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.08);word-break:break-all}
+#maintenance{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);text-align:center;padding:38vh 24px;font-size:22px;font-weight:900}
 </style>
 </head>
 <body>
 <canvas id="rain"></canvas>
+<div id="maintenance">الموقع في صيانة، راجعين قريب</div>
 <div class="wrap">
 <div class="top">
 <div class="grp">
-<button class="pillbtn" onclick="document.body.classList.toggle('light')">LIGHT</button>
+<button class="pillbtn" onclick="toggleLight()">LIGHT</button>
 <button class="pillbtn" onclick="saveSite()">SAVE</button>
 </div>
 <button class="pillbtn pink" onclick="go('commands')">MENU</button>
@@ -101,13 +109,13 @@ nav button.on{color:#001a0a;background:var(--g)}
 <div class="hero">
 <div class="avatar">
 <div class="ring ring2"></div><div class="ring"></div>
-<img src="kira.jpg" alt="KIRA" onerror="this.style.display='none'">
+<img id="avatarImg" src="kira.jpg" alt="KIRA" onerror="this.onerror=null;this.src='https://api.dicebear.com/9.x/bottts-neutral/svg?seed=KIRA&backgroundColor=0a140a'">
 </div>
 <div><h1 class="glitch"><span class="g">KI</span><span class="p">RA</span><svg class="verified" viewBox="0 0 24 24"><path fill="#ff0055" d="M12 1l2.4 2.1 3.1-.5 1 3 3 1-.5 3.1L23 12l-2 2.3.5 3.1-3 1-1 3-3.1-.5L12 23l-2.4-2.1-3.1.5-1-3-3-1 .5-3.1L1 12l2-2.3-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="M10.6 15.6l-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></h1></div>
 <div><span class="status" id="statusPill"><span class="dot"></span><span id="statusTxt">جاري التحميل</span></span></div>
 <div class="typing" id="typing"></div>
 <div class="dev"><b>SHADOW</b> <span>DEVELOPER</span></div>
-<div class="quote">اعمل في صمت، واترك النظام يتحدث.</div>
+<div class="quote" id="quoteTxt">اعمل في صمت، واترك النظام يتحدث.</div>
 <div id="clock"></div>
 <div class="heroBtns">
 <button onclick="go('commands')">مشاريعي</button>
@@ -191,35 +199,62 @@ nav button.on{color:#001a0a;background:var(--g)}
 <input id="admEmail" placeholder="الايميل">
 <input id="admPass" type="password" placeholder="الباسورد">
 <button onclick="login()">دخول</button><div class="out" id="loginOut"></div></div>
-<div class="card" id="panel" style="display:none"><h3>لوحة التحكم</h3>
-<button id="toggleBtn" onclick="toggleDl()">...</button>
-<label><small>رقم النسخة</small></label><input id="setVer">
-<label><small>لينك ملف البوت</small></label><input id="setUrl">
-<label><small>اعلان الموقع</small></label><input id="setAnn">
-<label><small>رسالة قفل التحميل</small></label><input id="setClosed">
-<button onclick="saveSettings()">حفظ الاعدادات</button>
-<hr style="border-color:rgba(0,255,102,.3)">
-<input id="blockNum" placeholder="رقم للحظر او VIP">
+
+<div id="panel" style="display:none">
+<div class="card"><h3>التحكم السريع</h3>
+<div class="switchRow"><span>التحميل مفتوح</span><input type="checkbox" id="swDownload" onchange="quickSet('downloadEnabled',this.checked)"></div>
+<div class="switchRow"><span>قسم الاوامر</span><input type="checkbox" id="swCommands" onchange="quickSet('showCommands',this.checked)"></div>
+<div class="switchRow"><span>قسم الادوات</span><input type="checkbox" id="swTools" onchange="quickSet('showTools',this.checked)"></div>
+<div class="switchRow"><span>قسم انشئ بوتك</span><input type="checkbox" id="swCreate" onchange="quickSet('showCreate',this.checked)"></div>
+<div class="switchRow"><span>قسم المساعدة</span><input type="checkbox" id="swHelp" onchange="quickSet('showHelp',this.checked)"></div>
+<div class="switchRow"><span>وضع الصيانة</span><input type="checkbox" id="swMaint" onchange="quickSet('maintenance',this.checked)"></div>
+</div>
+
+<div class="card"><h3>شكل الموقع</h3>
+<label>لينك صورة البروفايل</label>
+<input id="setAvatar" placeholder="الصق لينك الصورة هنا">
+<label>اعلان الموقع</label><input id="setAnn">
+<label>الجملة اللي تحت الاسم</label><input id="setQuote">
+<label>الكلمات المتحركة، كل واحدة في سطر</label>
+<textarea id="setPhrases" rows="4"></textarea>
+<button onclick="saveLook()">حفظ الشكل</button>
+</div>
+
+<div class="card"><h3>اعدادات البوت</h3>
+<label>رقم النسخة</label><input id="setVer">
+<label>لينك ملف البوت</label><input id="setUrl">
+<label>رسالة قفل التحميل</label><input id="setClosed">
+<button onclick="saveBot()">حفظ اعدادات البوت</button>
+</div>
+
+<div class="card"><h3>الحظر و VIP</h3>
+<input id="blockNum" placeholder="رقم بكود الدولة 2010...">
 <div class="row">
 <button class="ghost" onclick="setList('blocklist',true)">حظر</button>
-<button class="ghost" onclick="setList('blocklist',false)">فك حظر</button>
+<button class="ghost" onclick="setList('vip',true)">اضافة VIP</button>
 </div>
-<div class="row">
-<button class="ghost" onclick="setList('vip',true)">VIP</button>
-<button class="ghost" onclick="setList('vip',false)">شيل VIP</button>
+<label>المحظورين</label><div id="blockListView"></div>
+<label>VIP</label><div id="vipListView"></div>
 </div>
+
+<div class="card"><h3>اخر التحميلات</h3><div id="downloadsView"></div></div>
+<div class="card"><h3>الاقتراحات</h3><div id="suggestionsView"></div></div>
+
+<div class="card">
 <div class="out" id="admOut"></div>
-<button class="ghost" onclick="firebase.auth().signOut()">تسجيل خروج</button></div>
+<button class="ghost" onclick="firebase.auth().signOut()">تسجيل خروج</button>
+</div>
+</div>
 </section>
 </div>
 
-<nav>
-<button class="on" onclick="go('home',this)"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>الرئيسية</button>
-<button onclick="go('commands',this)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>الاوامر</button>
-<button onclick="go('tools',this)"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>الادوات</button>
-<button onclick="go('create',this)"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>انشئ بوتك</button>
-<button onclick="go('help',this)"><svg viewBox="0 0 24 24"><path d="M14 7a4 4 0 1 0 5 5L9 22l-4-4L15 8"/><path d="M14 7l3 3"/></svg>المساعدة</button>
-<button onclick="go('admin',this)"><svg viewBox="0 0 24 24"><path d="M3 18h18M4 18L2 8l6 4 4-7 4 7 6-4-2 10z"/></svg>المالك</button>
+<nav id="mainNav">
+<button class="on" data-sec="home" onclick="go('home',this)"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>الرئيسية</button>
+<button data-sec="commands" onclick="go('commands',this)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>الاوامر</button>
+<button data-sec="tools" onclick="go('tools',this)"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>الادوات</button>
+<button data-sec="create" onclick="go('create',this)"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>انشئ بوتك</button>
+<button data-sec="help" onclick="go('help',this)"><svg viewBox="0 0 24 24"><path d="M14 7a4 4 0 1 0 5 5L9 22l-4-4L15 8"/><path d="M14 7l3 3"/></svg>المساعدة</button>
+<button data-sec="admin" onclick="go('admin',this)"><svg viewBox="0 0 24 24"><path d="M3 18h18M4 18L2 8l6 4 4-7 4 7 6-4-2 10z"/></svg>المالك</button>
 </nav>
 <div class="scan"></div>
 <div id="toast"></div>
@@ -229,6 +264,14 @@ nav button.on{color:#001a0a;background:var(--g)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
+if(localStorage.getItem('kiraTheme')==='light')document.body.classList.add('light');
+function toggleLight(){document.body.classList.toggle('light');}
+function saveSite(){
+localStorage.setItem('kiraTheme',document.body.classList.contains('light')?'light':'dark');
+localStorage.setItem('kiraSaved','1');
+alert('اتحفظ وضع الموقع عندك');
+}
+
 const cv=document.getElementById('rain'),ctx=cv.getContext('2d');
 let cols,drops;
 function sizeRain(){cv.width=innerWidth;cv.height=innerHeight;cols=Math.floor(cv.width/20);drops=Array(cols).fill(0).map(()=>Math.random()*40);}
@@ -245,10 +288,11 @@ if(drops[i]*20>cv.height&&Math.random()>.976)drops[i]=0;
 drops[i]++;
 }},55);
 
-const phrases=['اهلا بك في نظام كيرا','بوتات واتساب احترافية','اعمل في صمت، واترك النظام يتحدث','انشئ نسخة بوتك بنفسك'];
+let phrases=['اهلا بك في نظام كيرا','بوتات واتساب احترافية','اعمل في صمت، واترك النظام يتحدث','انشئ نسخة بوتك بنفسك'];
 let pi=0,ci=0,del=false;
 setInterval(()=>{
-const t=phrases[pi];
+if(!phrases.length)return;
+const t=phrases[pi%phrases.length];
 typing.textContent=t.slice(0,ci);
 if(!del){ci++;if(ci>t.length+14)del=true;}
 else{ci--;if(ci===0){del=false;pi=(pi+1)%phrases.length;}}
@@ -303,27 +347,44 @@ messagingSenderId:"541762096524",
 appId:"1:541762096524:web:62355494f41753af4b9aa9"
 });
 const db=firebase.firestore();
-let S={};
+let S={},isAdmin=false;
+function showSec(sec,on){
+const btn=document.querySelector('nav button[data-sec="'+sec+'"]');
+if(btn)btn.style.display=on?'':'none';
+if(!on&&document.getElementById(sec).classList.contains('active'))go('home');
+}
 db.doc('settings/public').onSnapshot(d=>{
 S=d.data()||{};
 document.getElementById('announce').textContent=S.announcement||'اهلا بيك في SHADOW SYSTEM';
 document.getElementById('ver').textContent='v'+(S.botVersion||'-');
 statusPill.classList.toggle('off',!S.downloadEnabled);
 statusTxt.textContent=S.downloadEnabled?'حالة المطور: متاح، التحميل مفتوح':'حالة المطور: مغلق، التحميل متوقف';
-document.getElementById('toggleBtn').textContent=S.downloadEnabled?'اقفل التحميل عن الكل':'افتح التحميل';
+if(S.avatarUrl)avatarImg.src=S.avatarUrl;
+if(S.quote)quoteTxt.textContent=S.quote;
+if(S.phrases&&S.phrases.length)phrases=S.phrases;
+showSec('commands',S.showCommands!==false);
+showSec('tools',S.showTools!==false);
+showSec('create',S.showCreate!==false);
+showSec('help',S.showHelp!==false);
+document.getElementById('maintenance').style.display=(S.maintenance&&!isAdmin)?'block':'none';
+swDownload.checked=!!S.downloadEnabled;
+swCommands.checked=S.showCommands!==false;
+swTools.checked=S.showTools!==false;
+swCreate.checked=S.showCreate!==false;
+swHelp.checked=S.showHelp!==false;
+swMaint.checked=!!S.maintenance;
+setAvatar.value=S.avatarUrl||'';
+setAnn.value=S.announcement||'';
+setQuote.value=S.quote||'';
+setPhrases.value=(S.phrases||phrases).join('\n');
 setVer.value=S.botVersion||'';setUrl.value=S.botZipUrl||'';
-setAnn.value=S.announcement||'';setClosed.value=S.closedMessage||'';
+setClosed.value=S.closedMessage||'';
 });
 function go(id,btn){
 document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
-const map={home:0,commands:1,tools:2,create:3,help:4,admin:5};
-document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===map[id]));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.sec===id));
 document.getElementById(id).scrollIntoView({behavior:'smooth'});
-}
-function saveSite(){
-if(navigator.share)navigator.share({title:'KIRA | SHADOW SYSTEM',url:location.href});
-else copyTxt(location.href);
 }
 function copyTxt(t){navigator.clipboard.writeText(t);alert('اتنسخ: '+t);}
 function decorate(){
@@ -414,25 +475,51 @@ firebase.auth().signInWithEmailAndPassword(admEmail.value.trim(),admPass.value)
 .catch(()=>loginOut.textContent='الايميل او الباسورد غلط');
 }
 firebase.auth().onAuthStateChanged(u=>{
+isAdmin=!!u;
 loginCard.style.display=u?'none':'block';
 panel.style.display=u?'block':'none';
+document.getElementById('maintenance').style.display=(S.maintenance&&!isAdmin)?'block':'none';
+if(u)loadAdminLists();
 });
-function toggleDl(){
-db.doc('settings/public').update({downloadEnabled:!S.downloadEnabled})
-.then(()=>admOut.textContent='اتغير مفتاح التحميل');
+function quickSet(key,val){
+const o={};o[key]=val;
+db.doc('settings/public').set(o,{merge:true})
+.then(()=>admOut.textContent='اتطبق على الموقع على طول');
 }
-function saveSettings(){
-db.doc('settings/public').update({
-botVersion:setVer.value.trim(),botZipUrl:setUrl.value.trim(),
-announcement:setAnn.value.trim(),closedMessage:setClosed.value.trim()})
-.then(()=>admOut.textContent='اتحفظت الاعدادات');
+function saveLook(){
+db.doc('settings/public').set({
+avatarUrl:setAvatar.value.trim(),
+announcement:setAnn.value.trim(),
+quote:setQuote.value.trim(),
+phrases:setPhrases.value.split('\n').map(x=>x.trim()).filter(Boolean)
+},{merge:true}).then(()=>admOut.textContent='اتحفظ شكل الموقع');
+}
+function saveBot(){
+db.doc('settings/public').set({
+botVersion:setVer.value.trim(),
+botZipUrl:setUrl.value.trim(),
+closedMessage:setClosed.value.trim()
+},{merge:true}).then(()=>admOut.textContent='اتحفظت اعدادات البوت');
 }
 function setList(col,add){
 const n=blockNum.value.replace(/\D/g,'');
 if(n.length<10){admOut.textContent='اكتب رقم صح بكود الدولة';return;}
 const ref=db.collection(col).doc(n);
 (add?ref.set({at:new Date()}):ref.delete())
-.then(()=>admOut.textContent='تمام '+n);
+.then(()=>{admOut.textContent='تمام '+n;loadAdminLists();});
+}
+function delDoc(col,id){
+db.collection(col).doc(id).delete().then(loadAdminLists);
+}
+async function loadAdminLists(){
+const bl=await db.collection('blocklist').get();
+blockListView.innerHTML=bl.empty?'<p>مفيش محظورين</p>':bl.docs.map(d=>'<div class="listItem"><span>'+d.id+'</span><button class="mini ghost" onclick="delDoc(\'blocklist\',\''+d.id+'\')">فك حظر</button></div>').join('');
+const vp=await db.collection('vip').get();
+vipListView.innerHTML=vp.empty?'<p>مفيش VIP</p>':vp.docs.map(d=>'<div class="listItem"><span>'+d.id+'</span><button class="mini ghost" onclick="delDoc(\'vip\',\''+d.id+'\')">شيل</button></div>').join('');
+const dl=await db.collection('downloads').orderBy('at','desc').limit(20).get().catch(()=>null);
+downloadsView.innerHTML=(!dl||dl.empty)?'<p>لسه مفيش تحميلات</p>':dl.docs.map(d=>{const x=d.data();return '<div class="listItem"><span>'+(x.bot||'')+' | '+(x.owner||'')+' | v'+(x.version||'')+'</span><button class="mini ghost" onclick="delDoc(\'downloads\',\''+d.id+'\')">حذف</button></div>';}).join('');
+const sg=await db.collection('suggestions').orderBy('at','desc').limit(20).get().catch(()=>null);
+suggestionsView.innerHTML=(!sg||sg.empty)?'<p>لسه مفيش اقتراحات</p>':sg.docs.map(d=>'<div class="listItem"><span>'+(d.data().text||'')+'</span><button class="mini ghost" onclick="delDoc(\'suggestions\',\''+d.id+'\')">حذف</button></div>').join('');
 }
 </script>
 </body>
