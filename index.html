@@ -809,5 +809,182 @@ devBio:setBio.value.trim(),devSpec:setSpec.value.trim(),devState:setDevState.val
 };
 })();
 </script>
+  <style>
+html{font-size:14px}
+body{padding-bottom:72px}
+h1{font-size:34px}
+.avatar{width:132px;height:132px}
+.avatar img{width:112px;height:112px;inset:10px}
+.typing{font-size:15px;min-height:23px}
+.dev{font-size:14px;letter-spacing:4px}
+.quote{font-size:14px}
+.card{padding:14px;border-radius:15px;margin-bottom:11px}
+.card h3{font-size:15px}
+button{padding:9px;font-size:14px}
+input,select,textarea{padding:10px;font-size:14px}
+.heroBtns button{padding:8px 20px;font-size:13.5px}
+nav{bottom:8px;border-radius:15px}
+nav button{font-size:10px;padding:6px 1px}
+nav button svg{width:17px;height:17px}
+.spark{display:none!important}
+#waFloat,#chatFloat{display:none!important}
+#fab{position:fixed;bottom:82px;right:14px;width:54px;height:54px;border-radius:50%;z-index:45;background:linear-gradient(135deg,#00ff66,#ff0055);color:#fff;font-size:23px;padding:0;box-shadow:0 10px 28px rgba(0,255,102,.35);transition:.3s}
+#fab.open{transform:rotate(45deg)}
+.fabOpt{position:fixed;right:16px;width:50px;height:50px;border-radius:50%;z-index:44;display:flex;align-items:center;justify-content:center;padding:0;opacity:0;pointer-events:none;transform:translateY(14px);transition:.28s}
+.fabOpt.show{opacity:1;pointer-events:auto;transform:none}
+#fabWa{bottom:146px;background:#25d366}
+#fabChat{bottom:206px;background:#111;border:1.5px solid var(--g)}
+.fabOpt svg{width:25px;height:25px;fill:#fff}
+#chatBox{bottom:146px;max-width:350px}
+#chatMsgs{height:260px}
+.msg{font-size:13.5px;padding:8px 11px}
+body.power #rain{display:none}
+body.power *{animation:none!important;transition:none!important}
+body.power{filter:brightness(.78)}
+body.power .scan{display:none}
+</style>
+<script>
+(function(){
+const WA='https://wa.me/message/UCJPX3NMLWD4C1';
+let cfg={};
+
+/* اخفاء قسم المالك الا برابط مخصص */
+const adminBtn=document.querySelector('nav button[data-sec="admin"]');
+function checkAdminLink(){
+const ok=location.hash.includes('kira-admin');
+if(adminBtn)adminBtn.style.display=ok?'':'none';
+if(ok)go('admin');
+}
+checkAdminLink();addEventListener('hashchange',checkAdminLink);
+
+/* زر LIGHT بقى توفير طاقة */
+const lightBtn=[...document.querySelectorAll('.pillbtn')].find(b=>b.textContent.trim()==='LIGHT');
+if(lightBtn){
+lightBtn.textContent='POWER';
+lightBtn.onclick=function(){
+document.body.classList.toggle('power');
+const on=document.body.classList.contains('power');
+localStorage.setItem('kiraPower',on?'1':'');
+alert(on?'وضع توفير الطاقة شغال':'وضع توفير الطاقة اتقفل');
+};
+if(localStorage.getItem('kiraPower'))document.body.classList.add('power');
+}
+
+/* دايرة واحدة للتواصل */
+const fab=document.createElement('button');fab.id='fab';fab.textContent='+';
+const fabWa=document.createElement('a');fabWa.id='fabWa';fabWa.className='fabOpt';
+fabWa.href=WA;fabWa.target='_blank';
+fabWa.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg>';
+const fabChat=document.createElement('button');fabChat.id='fabChat';fabChat.className='fabOpt';
+fabChat.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2z"/></svg>';
+document.body.append(fab,fabWa,fabChat);
+function closeFab(){fab.classList.remove('open');fabWa.classList.remove('show');fabChat.classList.remove('show');}
+fab.onclick=e=>{e.stopPropagation();const o=fab.classList.toggle('open');fabWa.classList.toggle('show',o);fabChat.classList.toggle('show',o);};
+fabChat.onclick=e=>{
+e.stopPropagation();closeFab();
+const box=document.getElementById('chatBox');
+if(box)box.style.display='block';
+};
+
+/* قفل الشات والدايرة عند الضغط بره */
+document.addEventListener('click',e=>{
+const box=document.getElementById('chatBox');
+if(box&&box.style.display==='block'&&!box.contains(e.target))box.style.display='none';
+if(!fab.contains(e.target))closeFab();
+});
+
+/* رد تلقائي من الدعم */
+let lastMe=0,autoBusy=false;
+const msgsEl=document.getElementById('chatMsgs');
+if(msgsEl){
+new MutationObserver(()=>{
+const me=msgsEl.querySelectorAll('.msg.me').length;
+if(me>lastMe&&!autoBusy){
+autoBusy=true;
+setTimeout(()=>{
+const d=document.createElement('div');d.className='msg dev';
+d.textContent=cfg.devOnline===false?
+'وصلت رسالتك، المطور غير متصل حاليا وهيرد عليك اول ما يرجع.':
+'وصلت رسالتك، بنراجعها دلوقتي والمطور هيرد عليك هنا قريب.';
+msgsEl.appendChild(d);msgsEl.scrollTop=msgsEl.scrollHeight;
+autoBusy=false;
+},900);
+}
+lastMe=me;
+}).observe(msgsEl,{childList:true});
+}
+
+/* اقسام واوامر مخصصة من المالك */
+const customWrap=document.createElement('div');
+document.getElementById('home').appendChild(customWrap);
+function renderCustom(){
+customWrap.innerHTML=(cfg.customSections||[]).map(s=>
+'<div class="card"><h3>'+String(s.title).replace(/</g,'&lt;')+'</h3><p>'+
+String(s.body).replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</p></div>').join('');
+const list=document.getElementById('cmdList');
+const old=document.getElementById('customCmds');if(old)old.remove();
+if(cfg.customCommands&&cfg.customCommands.length&&list){
+const div=document.createElement('div');div.id='customCmds';div.className='cmdCat';
+div.innerHTML='<h4>اوامر اضافية</h4><div class="chips">'+
+cfg.customCommands.map(c=>'<span class="chip" onclick="copyTxt(\'.'+c+'\')">.'+c+'</span>').join('')+'</div>';
+list.appendChild(div);
+}
+}
+
+/* تحكمات المالك الزيادة */
+const panel=document.getElementById('panel');
+const adm=document.createElement('div');adm.className='card';
+adm.innerHTML='<h3>المطور والمحتوى</h3>'+
+'<div class="switchRow"><span>المطور متصل</span><input type="checkbox" id="swOnline"></div>'+
+'<label>اضافة امر جديد</label><div class="row"><input id="newCmd" placeholder="اسم الامر من غير نقطة"><button id="addCmd" style="flex:0 0 84px">اضافة</button></div>'+
+'<div id="cmdAdminList"></div>'+
+'<label>اضافة قسم جديد في الرئيسية</label><input id="newSecTitle" placeholder="عنوان القسم">'+
+'<textarea id="newSecBody" rows="3" placeholder="محتوى القسم"></textarea>'+
+'<button id="addSec">اضافة القسم</button><div id="secAdminList"></div>'+
+'<p><small>رابط دخولك انت بس، متشاركهوش: ضيف في اخر لينك الموقع #kira-admin</small></p>';
+panel.prepend(adm);
+
+function renderAdminLists(){
+cmdAdminList.innerHTML=(cfg.customCommands||[]).map((c,i)=>
+'<div class="listItem"><span>.'+c+'</span><button class="mini ghost" data-cmd="'+i+'">حذف</button></div>').join('');
+cmdAdminList.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>{
+const arr=[...(cfg.customCommands||[])];arr.splice(+b.dataset.cmd,1);
+db.doc('settings/public').set({customCommands:arr},{merge:true});
+});
+secAdminList.innerHTML=(cfg.customSections||[]).map((s,i)=>
+'<div class="listItem"><span>'+String(s.title).replace(/</g,'&lt;')+'</span><button class="mini ghost" data-sec="'+i+'">حذف</button></div>').join('');
+secAdminList.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{
+const arr=[...(cfg.customSections||[])];arr.splice(+b.dataset.sec,1);
+db.doc('settings/public').set({customSections:arr},{merge:true});
+});
+}
+document.getElementById('addCmd').onclick=()=>{
+const v=newCmd.value.trim().replace(/^\./,'');if(!v)return;newCmd.value='';
+db.doc('settings/public').set({customCommands:[...(cfg.customCommands||[]),v]},{merge:true})
+.then(()=>alert('اتضاف الامر'));
+};
+document.getElementById('addSec').onclick=()=>{
+if(!newSecTitle.value.trim()||!newSecBody.value.trim())return;
+const item={title:newSecTitle.value.trim(),body:newSecBody.value.trim()};
+newSecTitle.value='';newSecBody.value='';
+db.doc('settings/public').set({customSections:[...(cfg.customSections||[]),item]},{merge:true})
+.then(()=>alert('اتضاف القسم'));
+};
+document.getElementById('swOnline').onchange=function(){
+db.doc('settings/public').set({devOnline:this.checked},{merge:true});
+};
+
+db.doc('settings/public').onSnapshot(d=>{
+cfg=d.data()||{};
+const online=cfg.devOnline!==false;
+const head=document.querySelector('#chatHead span:last-child');
+if(head){head.textContent=online?'متصل':'غير متصل';head.style.color=online?'#00ff66':'#ff0055';}
+const st=document.getElementById('devState');
+if(st&&!cfg.devState)st.textContent=online?'متاح للخدمات':'غير متصل حاليا';
+swOnline.checked=online;
+renderCustom();renderAdminLists();checkAdminLink();
+});
+})();
+</script>
 </body>
 </html>
